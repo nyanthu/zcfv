@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Redirect Form</title>
+    </head>
+    <body>
+        <h1>Login</h1>
+
+        <form id="redirectForm">
+            <input
+                type="text"
+                id="targetInput"
+                placeholder="Enter path"
+                required
+            />
+            <button type="submit">Go</button>
+        </form>
+
+        <script>
+            const form = document.getElementById("redirectForm");
+            form.addEventListener("submit", (e) => {
+                e.preventDefault(); // 通常のフォーム送信を止める
+                const val = document.getElementById("targetInput").value;
+                // 入力内容をエンコードして /<value> にリダイレクト
+                window.location.href = "/" + encodeURIComponent(val);
+            });
+        </script>
+    </body>
+</html>

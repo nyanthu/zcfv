@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Torpage</title>
+        <style>
+            img {
+                height: 250px;
+                width: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Page</h1>
+        <p>Connection ID: <strong>{{ connection.id }}</strong></p>
+        <p>Status: {{ connection.status }}</p>
+        {% for item in connection.files %}
+        <a href="/files/{{ item }}/{{ connection.id }}"
+            ><img src="/files/{{ item }}/{{ connection.id }}" alt="Image"
+        /></a>
+        {% endfor %}
+
+        <a href="/">New ID</a>
+    </body>
+</html>
